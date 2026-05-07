@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Politica de privacidade | BattSentry</title>
+  <!-- Security Meta Tags -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; script-src 'self';">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <style>
+    :root {
+      --bg-dark: #080B14;
+      --bg-mid: #101827;
+      --bg-light: #152845;
+      --neon: #2DEBFF;
+      --text-primary: #F3FBFF;
+      --text-secondary: #B8CBD6;
+      --text-muted: #7E8A96;
+      --card-border: rgba(163, 221, 247, 0.22);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+      color: var(--text-primary);
+      background: radial-gradient(ellipse 120% 60% at 50% 0%, var(--bg-light) 0%, var(--bg-mid) 45%, var(--bg-dark) 100%);
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background:
+        linear-gradient(135deg, transparent 35%, rgba(0, 229, 255, 0.07) 50%, transparent 65%),
+        linear-gradient(225deg, transparent 35%, rgba(0, 229, 255, 0.04) 50%, transparent 65%);
+      z-index: 0;
+    }
+
+    .container {
+      width: min(860px, calc(100% - 40px));
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .topbar {
+      padding: 24px 0 0;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--neon);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .panel {
+      width: min(760px, calc(100% - 40px));
+      margin: 28px auto 56px;
+      padding: 36px 32px;
+      border-radius: 28px;
+      background: linear-gradient(135deg, rgba(72, 105, 125, 0.5), rgba(35, 56, 74, 0.55));
+      border: 1px solid var(--card-border);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 18px 60px rgba(0, 0, 0, 0.24);
+    }
+
+    h1 {
+      margin: 0 0 12px;
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.1;
+    }
+
+    .intro {
+      margin: 0 0 28px;
+      color: var(--text-secondary);
+      line-height: 1.7;
+      font-size: 1rem;
+    }
+
+    section + section {
+      margin-top: 28px;
+      padding-top: 28px;
+      border-top: 1px solid rgba(163, 221, 247, 0.14);
+    }
+
+    h2 {
+      margin: 0 0 10px;
+      font-size: 1.25rem;
+      color: var(--text-primary);
+    }
+
+    p, li {
+      color: var(--text-secondary);
+      line-height: 1.75;
+      font-size: 0.98rem;
+    }
+
+    ul {
+      margin: 12px 0 0 18px;
+      padding: 0;
+    }
+
+    .footer-note {
+      margin-top: 36px;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container topbar">
+    <a class="back-link" href="index.html">&larr; Voltar para o site do BattSentry</a>
+  </div>
+
+  <main class="container panel">
+    <h1>Politica de privacidade</h1>
+    <p class="intro">Esta politica explica como o BattSentry trata os dados utilizados no funcionamento do aplicativo. O produto foi desenvolvido para monitorar o carregamento da bateria e emitir alertas locais no proprio dispositivo.</p>
+
+    <section>
+      <h2>1. Informacoes gerais</h2>
+      <p>O BattSentry e um aplicativo voltado ao monitoramento do carregamento da bateria. Esta politica descreve, de forma objetiva, como as informacoes sao utilizadas para permitir o funcionamento das funcionalidades do app.</p>
+    </section>
+
+    <section>
+      <h2>2. Dados utilizados pelo aplicativo</h2>
+      <p>Para funcionar corretamente, o BattSentry pode utilizar informacoes do proprio dispositivo relacionadas ao estado da bateria e as preferencias definidas pelo usuario, como meta de retirada, intervalos de aviso, ativacao de alertas por voz, beep, alerta abaixo de 15% e modo noturno.</p>
+      <p>Esses dados sao usados exclusivamente para o funcionamento das funcoes da aplicacao.</p>
+    </section>
+
+    <section>
+      <h2>3. Armazenamento dos dados</h2>
+      <p>As configuracoes do BattSentry podem ser armazenadas localmente no dispositivo para preservar a experiencia escolhida pelo usuario entre um uso e outro. O app foi pensado para operar com foco em processamento local.</p>
+    </section>
+
+    <section>
+      <h2>4. Compartilhamento de dados</h2>
+      <p>O BattSentry nao realiza compartilhamento automatico de dados pessoais com terceiros para fins comerciais.</p>
+    </section>
+
+    <section>
+      <h2>5. Alertas e funcionamento</h2>
+      <p>O aplicativo utiliza as informacoes locais de bateria para executar funcionalidades como:</p>
+      <ul>
+        <li>acompanhar o nivel e o estado do carregamento;</li>
+        <li>emitir alertas ao atingir a meta configurada;</li>
+        <li>avisar quando a bateria estiver abaixo de 15%;</li>
+        <li>aplicar configuracoes como voz, beep e modo noturno.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>6. Conexao com a internet</h2>
+      <p>As funcoes principais do BattSentry sao voltadas ao funcionamento no proprio dispositivo. Eventuais links externos, como pagina oficial, politica de privacidade e loja de aplicativos, podem depender de conexao com a internet.</p>
+    </section>
+
+    <section>
+      <h2>7. Contato</h2>
+      <p>Em caso de duvidas, sugestoes ou solicitacoes relacionadas a esta politica, entre em contato pelo e-mail <a href="mailto:contato@cidesign.net.br">contato@cidesign.net.br</a>.</p>
+    </section>
+
+    <section>
+      <h2>8. Atualizacoes desta politica</h2>
+      <p>Esta Politica de Privacidade pode ser atualizada para refletir melhorias no produto, ajustes operacionais ou exigencias legais.</p>
+    </section>
+
+    <p class="footer-note">Ultima atualizacao: 15 de abril de 2026.</p>
+  </main>
+</body>
+</html>

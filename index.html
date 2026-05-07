@@ -1,0 +1,346 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BattSentry - Monitore sua bateria com inteligencia</title>
+  <!-- Security Meta Tags -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: assets/ https:; script-src 'self';">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+
+    <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+
+  <!-- Laser SVG overlay -->
+  <svg class="laser-svg" preserveAspectRatio="none" viewBox="0 0 1200 900" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="laser1" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#00E5FF" stop-opacity="0" />
+        <stop offset="50%" stop-color="#00E5FF" stop-opacity="0.7" />
+        <stop offset="100%" stop-color="#00E5FF" stop-opacity="0" />
+      </linearGradient>
+      <linearGradient id="laser2" x1="100%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#00E5FF" stop-opacity="0" />
+        <stop offset="40%" stop-color="#00E5FF" stop-opacity="0.5" />
+        <stop offset="100%" stop-color="#00E5FF" stop-opacity="0" />
+      </linearGradient>
+    </defs>
+    <line x1="-100" y1="200" x2="1300" y2="700" stroke="url(#laser1)" stroke-width="1.5" />
+    <line x1="1300" y1="250" x2="-100" y2="750" stroke="url(#laser2)" stroke-width="1" />
+    <line x1="1200" y1="-20" x2="800" y2="200" stroke="#00E5FF" stroke-width="2" stroke-opacity="0.35" />
+    <line x1="-20" y1="800" x2="200" y2="1000" stroke="#00E5FF" stroke-width="2" stroke-opacity="0.35" />
+  </svg>
+
+  <!-- NAVBAR -->
+  <nav>
+    <div class="nav-inner">
+      <a href="#" class="nav-logo" aria-label="BattSentry">
+        <img class="nav-logo-icon" src="assets/battsentry-logo.png" alt="Logo do BattSentry" /><span
+          class="nav-logo-text">BattSentry</span>
+      </a>
+      <a href="https://play.google.com/store/apps" class="nav-cta" target="_blank" rel="noopener noreferrer">Comprar agora</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container" style="display:flex;flex-direction:column;align-items:center;">
+      <div class="hero-badge">MONITORAMENTO EM TEMPO REAL</div>
+      <h1>Cuide da sua bateria<br><span>com inteligencia</span></h1>
+      <p>BattSentry monitora o carregamento, acompanha a evolucao da bateria e avisa
+        quando a meta de carga e atingida protegendo a longevidade do seu dispositivo.</p>
+      <div class="hero-actions">
+        <a href="https://play.google.com/store/apps" class="btn-primary store-button" id="ctaMain" target="_blank" rel="noopener noreferrer">
+          <span>Em breve no</span>
+          <img class="store-icon" src="assets/googleplay-logo.svg" alt="Google Play" />
+          <span class="store-wordmark">Google Play</span>
+        </a>
+        <a href="#features" class="btn-secondary">
+          Ver funcionalidades
+        </a>
+      </div>
+
+      <!-- Battery ring demo -->
+      <div class="battery-demo" aria-hidden="true">
+        <div class="battery-glow"></div>
+        <svg class="ring-svg" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="ringGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#7FFFFF" />
+              <stop offset="100%" stop-color="#12D96B" />
+            </linearGradient>
+          </defs>
+          <!-- Track -->
+          <circle class="ring-track" cx="150" cy="150" r="120" />
+          <!-- Glow arc -->
+          <circle class="ring-glow" id="ringGlow" cx="150" cy="150" r="120" stroke-dasharray="753.98"
+            stroke-dashoffset="753.98" />
+          <!-- Progress arc -->
+          <circle class="ring-progress" id="ringProgress" cx="150" cy="150" r="120" stroke-dasharray="753.98"
+            stroke-dashoffset="753.98" />
+        </svg>
+        <div class="battery-center">
+          <svg class="battery-icon" id="batteryIcon" viewBox="0 0 64 64" aria-hidden="true">
+            <rect x="18" y="8" width="28" height="6" rx="2" fill="currentColor" />
+            <rect x="14" y="12" width="36" height="44" rx="8" fill="none" stroke="currentColor" stroke-width="4" />
+            <polygon points="34,18 21,36 31,36 26,50 43,29 33,29" fill="currentColor" />
+          </svg>
+          <div class="battery-pct" id="batteryPct">0%</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- FEATURES -->
+  <section id="features">
+    <div class="container">
+      <div class="features-title">
+        <h2>Tudo que sua bateria precisa</h2>
+        <p>Funcionalidades pensadas para prolongar a vida util do seu dispositivo</p>
+      </div>
+      <div class="features-grid">
+
+        <div class="feature-card">
+          <div class="feature-icon">
+            <!-- Battery icon -->
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="2" y="7" width="18" height="11" rx="2" stroke="#2DEBFF" stroke-width="1.8" />
+              <path d="M20 10h2v5h-2" stroke="#2DEBFF" stroke-width="1.8" stroke-linecap="round" />
+              <path d="M6 12.5h4l-1.5 3 4-4h-4l1.5-3z" fill="#2DEBFF" />
+            </svg>
+          </div>
+          <h3>Monitoramento continuo</h3>
+          <p>Acompanha o nivel e o estado da bateria em segundo plano, mesmo com a tela desligada. Sempre ativo, sempre
+            atento.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">
+            <!-- Bell icon -->
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path
+                d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5S10.5 3.17 10.5 4v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"
+                fill="#2DEBFF" />
+            </svg>
+          </div>
+          <h3>Alertas inteligentes</h3>
+          <p>Receba avisos sonoros e visuais quando a bateria estiver baixa ou quando a meta de carga for atingida.
+            Personalize a voz e os sons.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">
+            <!-- Target/goal icon -->
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="12" cy="12" r="9" stroke="#2DEBFF" stroke-width="1.8" />
+              <circle cx="12" cy="12" r="5" stroke="#2DEBFF" stroke-width="1.8" />
+              <circle cx="12" cy="12" r="2" fill="#2DEBFF" />
+              <line x1="12" y1="3" x2="12" y2="1" stroke="#2DEBFF" stroke-width="1.8" stroke-linecap="round" />
+              <line x1="21" y1="12" x2="23" y2="12" stroke="#2DEBFF" stroke-width="1.8" stroke-linecap="round" />
+            </svg>
+          </div>
+          <h3>Meta de carga</h3>
+          <p>Defina um alvo de 80%, 85%, 90% ou 100% e o BattSentry avisa na hora certa para voce desconectar o
+            carregador.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">
+            <!-- Moon/night icon -->
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" stroke="#2DEBFF" stroke-width="1.8"
+                stroke-linecap="round" stroke-linejoin="round" fill="rgba(45,235,255,0.15)" />
+            </svg>
+          </div>
+          <h3>Modo noturno</h3>
+          <p>Silencia os alertas automaticamente durante a madrugada. Configure o horario e durma tranquilo sem ser
+            acordado por notificacoes.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- BATTERY LEVELS PALETTE -->
+  <section class="palette-section">
+    <div class="container">
+      <div class="palette-header">
+        <div>
+          <h2>Cores dinamicas por nivel</h2>
+          <p class="subtitle">O indicador muda de cor conforme o estado real da bateria</p>
+        </div>
+      </div>
+      <div class="palette-controls">
+        <button type="button" class="sound-toggle" id="soundToggle" aria-pressed="true" aria-label="Som das barras ligado" data-tooltip="Ligar/desligar som">
+          <span class="sound-icon-on" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M5 14H9L14 18V6L9 10H5V14Z" fill="currentColor"/>
+              <path d="M17 9C18.3333 10.1111 19 11.4444 19 13C19 14.5556 18.3333 15.8889 17 17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              <path d="M19.5 6.5C21.5 8.3 22.5 10.5 22.5 13C22.5 15.5 21.5 17.7 19.5 19.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span class="sound-icon-off" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M5 14H9L14 18V6L9 10H5V14Z" fill="currentColor"/>
+              <path d="M17.5 9.5L22 14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              <path d="M22 9.5L17.5 14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+          </span>
+        </button>
+      </div>
+      <div class="palette-bars">
+
+        <div class="palette-bar" data-note="C4">
+          <div class="palette-bar-fill"
+            style="height:60px;background:linear-gradient(to top,#FF5E78,#FF6E82);box-shadow:0 0 14px rgba(255,94,120,0.5)">
+          </div>
+          <span class="palette-bar-label" style="color:#FF5E78">Critica</span>
+          <span class="palette-bar-pct">
+            <= 15%</span>
+        </div>
+
+        <div class="palette-bar" data-note="D4">
+          <div class="palette-bar-fill"
+            style="height:85px;background:linear-gradient(to top,#FF8B3D,#FFA060);box-shadow:0 0 14px rgba(255,139,61,0.5)">
+          </div>
+          <span class="palette-bar-label" style="color:#FF8B3D">Baixa</span>
+          <span class="palette-bar-pct">16-35%</span>
+        </div>
+
+        <div class="palette-bar" data-note="E4">
+          <div class="palette-bar-fill"
+            style="height:110px;background:linear-gradient(to top,#FFD54A,#FFE073);box-shadow:0 0 14px rgba(255,213,74,0.5)">
+          </div>
+          <span class="palette-bar-label" style="color:#FFD54A">Media</span>
+          <span class="palette-bar-pct">36-60%</span>
+        </div>
+
+        <div class="palette-bar" data-note="G4">
+          <div class="palette-bar-fill"
+            style="height:140px;background:linear-gradient(to top,#52E082,#72ECAA);box-shadow:0 0 14px rgba(82,224,130,0.5)">
+          </div>
+          <span class="palette-bar-label" style="color:#52E082">Boa</span>
+          <span class="palette-bar-pct">61-80%</span>
+        </div>
+
+        <div class="palette-bar" data-note="A4">
+          <div class="palette-bar-fill"
+            style="height:172px;background:linear-gradient(to top,#12D96B,#2DEBFF);box-shadow:0 0 14px rgba(18,217,107,0.6)">
+          </div>
+          <span class="palette-bar-label" style="color:#12D96B">Carregada</span>
+          <span class="palette-bar-pct">81-100%</span>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- HOW IT WORKS -->
+  <section class="steps-section" id="how">
+    <div class="container">
+      <div class="steps-title">
+        <h2>Como funciona</h2>
+        <p>Em tres passos simples sua bateria fica protegida</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-body">
+            <h3>Instale e abra o app</h3>
+            <p>Baixe na Play Store e abra o BattSentry uma vez. Ele se registra para monitorar a bateria em segundo plano automaticamente.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-body">
+            <h3>Configure sua meta de carga</h3>
+            <p>Escolha ate onde quer carregar - 80%, 85%, 90% ou 100% - e personalize os alertas de voz e som nas
+              configuracoes.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-body">
+            <h3>Carregue sem preocupacao</h3>
+            <p>Conecte o carregador e esqueca. O BattSentry avisa quando a meta e atingida e mostra o tempo restante em tempo real.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA BAND -->
+  <div class="container">
+    <div class="cta-band" id="download">
+      <h2>Proteja sua bateria hoje</h2>
+      <p>Leve, direto e em evolucao constante para acompanhar melhor o seu uso.</p>
+      <a href="https://play.google.com/store/apps" class="btn-primary store-button store-button--large" target="_blank" rel="noopener noreferrer">
+        <span>Em breve no</span>
+        <img class="store-icon" src="assets/googleplay-logo.svg" alt="Google Play" />
+        <span class="store-wordmark">Google Play</span>
+      </a>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="future-panel">
+      <div class="future-copy">
+        <span class="future-kicker">EM EVOLUCAO</span>
+        <h3>Este e so o comeco: novas funcoes e melhorias estao vindo!</h3>
+        <p>O BattSentry continua evoluindo. A ideia e ampliar a leitura visual do monitoramento e dar mais liberdade para voce acompanhar a carga do jeito que preferir.</p>
+      </div>
+      <div class="future-grid future-grid--grouped">
+        <div class="future-group">
+          <h4>Melhorias visuais</h4>
+          <div class="future-item">Toque no circulo para alternar entre anel, bateria e relogio</div>
+          <div class="future-item">Novos modos visuais com relogio digital e analogico</div>
+          <div class="future-item">Refinamentos de interface e leitura do status</div>
+        </div>
+        <div class="future-group">
+          <h4>Melhorias de integracao</h4>
+          <div class="future-item">Compatibilidade com smartwatch</div>
+          <div class="future-item">Widgets para monitoramento rapido na tela inicial</div>
+        </div>
+        <div class="future-group">
+          <h4>Melhorias de personalizacao</h4>
+          <div class="future-item">Mais controle sobre voz, beep e comportamento dos alertas</div>
+          <div class="future-item">Novas opcoes para acompanhar a carga do seu jeito</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer-shell">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <strong>BattSentry</strong>
+        <p class="footer-copy">&copy; 2026 BattSentry. Todos os direitos reservados.</p>
+      </div>
+      <div class="footer-links">
+        <a href="privacy.html">Politica de privacidade</a>
+        <a href="mailto:contato@cidesign.net.br">Contato</a>
+        <a href="https://www.cidesign.net.br" target="_blank" rel="noopener noreferrer">CIDesign</a>
+        <a href="https://play.google.com/store/apps" class="store-footer-link" target="_blank" rel="noopener noreferrer"><img class="store-footer-icon" src="assets/googleplay-logo.svg" alt="Google Play" /><span class="store-footer-text">Google Play</span></a>
+      </div>
+    </div>
+  </footer>
+
+    <script src="js/main.js"></script>
+
+</body>
+
+</html>
+
+
+
+

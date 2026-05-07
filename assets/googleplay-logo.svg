@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Creator: CorelDRAW 2017 -->
+<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" width="455px" height="512px" version="1.1" style="shape-rendering:geometricPrecision; text-rendering:geometricPrecision; image-rendering:optimizeQuality; fill-rule:evenodd; clip-rule:evenodd"
+viewBox="0 0 358.02 402.77"
+ xmlns:xlink="http://www.w3.org/1999/xlink">
+ <defs>
+  <style type="text/css">
+   <![CDATA[
+    .fil4 {fill:none}
+    .fil3 {fill:#3FA251}
+    .fil0 {fill:#4080F3}
+    .fil2 {fill:#D13231}
+    .fil1 {fill:#F8B21B}
+   ]]>
+  </style>
+   <clipPath id="id0">
+    <path d="M0 40.45c0.11,107.17 0.21,214.34 0.32,321.51 0.02,20.6 28.65,53.52 59.64,35.7l279.68 -160.84c24.81,-14.27 24.68,-56.1 -1.47,-71.27l-277.55 -161.1c-24.88,-14.44 -60.65,8.55 -60.62,36z"/>
+   </clipPath>
+ </defs>
+ <g id="Camada_x0020_1">
+  <metadata id="CorelCorpID_0Corel-Layer"/>
+  <g>
+  </g>
+  <g style="clip-path:url(#id0)">
+   <g>
+    <g id="_2098303717648">
+     <polygon class="fil0" points="165.87,200.31 -13.77,378.67 -16.35,20.11 "/>
+     <polygon class="fil1" points="262.86,102.41 165.87,200.31 286.37,320.63 414.95,205.27 384.09,147.96 "/>
+     <polygon class="fil2" points="165.87,200.31 -13.77,378.67 18.19,438.19 286.37,320.63 "/>
+     <polygon class="fil3" points="-16.35,20.11 47.21,-41.97 262.86,102.41 165.87,200.31 "/>
+    </g>
+   </g>
+  </g>
+  <path class="fil4" d="M0 40.45c0.11,107.17 0.21,214.34 0.32,321.51 0.02,20.6 28.65,53.52 59.64,35.7l279.68 -160.84c24.81,-14.27 24.68,-56.1 -1.47,-71.27l-277.55 -161.1c-24.88,-14.44 -60.65,8.55 -60.62,36z"/>
+ </g>
+</svg>
